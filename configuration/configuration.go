@@ -1,21 +1,29 @@
 package configuration
 
 import (
+	"github.com/alexandrejonathas/golang-api-integracao-llms/internal/infrastructure/api"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 )
 
 type Application struct {
-	Server *echo.Echo
+	server *echo.Echo
 }
 
 func (a *Application) Start() error {
-	if err := a.Server.Start(":3000"); err != nil {
-		a.Server.Logger.Error("failed to start server", "error", err)
+	a.registerControllers()
+
+	if err := a.server.Start(":3000"); err != nil {
+		a.server.Logger.Error("failed to start server", "error", err)
 		return err
 	}
 
 	return nil
+}
+
+func (a *Application) registerControllers() {
+	api.NewHelloHandler().Register(a.server)
+	api.NewExplicaHandler().Register(a.server)
 }
 
 func NewApplication() *Application {
@@ -24,6 +32,6 @@ func NewApplication() *Application {
 	server.Use(middleware.Recover())
 
 	return &Application{
-		Server: server,
+		server: server,
 	}
 }
