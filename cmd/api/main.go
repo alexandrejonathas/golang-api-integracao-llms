@@ -14,7 +14,7 @@ func main() {
 	e.Use(middleware.Recover())
 
 	e.GET("/", func(c *echo.Context) error {
-		return c.JSON(http.StatusOK, map[string]string{"message":"Hello, World!"})
+		return c.JSON(http.StatusOK, map[string]string{"message":"Hello, World1!"})
 	})
 
 	if err := e.Start(":3000"); err != nil {
