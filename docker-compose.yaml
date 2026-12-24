@@ -1,0 +1,13 @@
+services:
+  explicai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: explicai-dev
+    volumes:
+      - .:/app
+      - ./docker_data/go_pkg_cache:/go/pkg/mod
+    environment:
+      - CGO_ENABLED=0
+    ports:
+      - 3000:3000
