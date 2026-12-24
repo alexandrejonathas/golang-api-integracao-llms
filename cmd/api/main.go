@@ -3,21 +3,16 @@ package main
 import (
 	"net/http"
 
+	"github.com/alexandrejonathas/golang-api-integracao-llms/configuration"
 	"github.com/labstack/echo/v5"
-	"github.com/labstack/echo/v5/middleware"
 )
 
 func main() {
-	e := echo.New()
+	app := configuration.NewApplication()
 
-	e.Use(middleware.RequestLogger())
-	e.Use(middleware.Recover())
-
-	e.GET("/", func(c *echo.Context) error {
+	app.Server.GET("/", func(c *echo.Context) error {
 		return c.JSON(http.StatusOK, map[string]string{"message":"Hello, World!"})
 	})
 
-	if err := e.Start(":3000"); err != nil {
-		e.Logger.Error("failed to start server", "error", err)
-	}
+	app.Start()
 }
